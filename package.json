@@ -30,6 +30,7 @@
       "@syncfusion/ej2-angular-splitbuttons": "*",
       "@syncfusion/ej2-angular-spreadsheet": "*",
       "@syncfusion/ej2-angular-pptxeditor": "*",
+      "axe-core": "^4.14.1",
       "marked": "4.0.10",
       "rxjs": "~7.8.2"
    },
