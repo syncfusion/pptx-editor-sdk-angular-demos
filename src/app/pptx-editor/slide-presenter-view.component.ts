@@ -3,11 +3,11 @@ import { SBDescriptionComponent } from '../common/dp.component';
 import { SBActionDescriptionComponent } from '../common/adp.component';
 import {
     PptxEditorComponent, MagnificationService, NavigationService,
-    PrintService, SlideShowService, ThumbnailViewService, ToolbarService
+    PrintService, SlideShowService, ThumbnailViewService, ToolbarService, EditorService
 } from '@syncfusion/ej2-angular-pptxeditor';
 
 /**
- * Slide Presenter View PPTX editor sample
+ * Presenter View PPTX editor sample
  */
 @Component({
     selector: 'control-content',
@@ -15,7 +15,7 @@ import {
     encapsulation: ViewEncapsulation.None,
     standalone: true,
     imports: [PptxEditorComponent, SBActionDescriptionComponent, SBDescriptionComponent],
-    providers: [ToolbarService, ThumbnailViewService, MagnificationService, NavigationService, PrintService, SlideShowService]
+    providers: [ToolbarService, ThumbnailViewService, MagnificationService, NavigationService, PrintService, SlideShowService, EditorService]
 })
 export class PptxEditorSlidePresenterViewComponent {
     @ViewChild('editor') public editor!: PptxEditorComponent;

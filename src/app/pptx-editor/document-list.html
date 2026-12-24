@@ -1,0 +1,63 @@
+<div class="control-pane">
+    <div class="control-section pptx-document-list">
+        <div class="content-wrapper">
+            <div class="document-list-grid">
+                <table class="document-list-table" aria-label="Available PowerPoint presentations">
+                    <thead>
+                        <tr>
+                            <th scope="col">File Name</th>
+                            <th scope="col">Author</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let presentation of data">
+                            <td><span class="document-list-file"><span class="document-list-file-icon" aria-hidden="true" [innerHTML]="pptxFileIconSvg"></span><span class="document-list-file-name">{{ presentation.FileName }}</span></span></td>
+                            <td>{{ presentation.Author }}</td>
+                            <td class="document-list-actions">
+                                <button type="button" class="e-btn e-flat document-list-action" title="View" [attr.aria-label]="'View ' + presentation.FileName" (click)="openPresentation(presentation, false)">
+                                    <span class="e-icons e-eye document-list-action-icon" aria-hidden="true"></span>
+                                </button>
+                                <button type="button" class="e-btn e-flat document-list-action" title="Edit" [attr.aria-label]="'Edit ' + presentation.FileName" (click)="openPresentation(presentation, true)">
+                                    <span class="e-icons e-edit document-list-action-icon" aria-hidden="true"></span>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div *ngIf="selected" class="presentation-dialog-overlay">
+            <div class="presentation-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+                <div class="presentation-dialog-header">
+                    <div>
+                        <h2 id="dialog-title">{{ selected.presentation.FileName }}</h2>
+                        <span class="presentation-mode">{{ selected.isEdit ? 'Edit mode' : 'View-only mode' }}</span>
+                    </div>
+                    <button type="button" class="e-btn e-flat" aria-label="Close presentation" (click)="closePresentation()">Close</button>
+                </div>
+                <div class="presentation-load-status" role="status" aria-live="polite">{{ status }}</div>
+                <div class="presentation-editor">
+                    <ejs-pptxeditor id="editor" [documentPath]="selected.presentation.Document" [enableEditor]="selected.isEdit"
+                        (documentLoad)="onDocumentLoad()" (loadFailed)="onLoadFailed($event)"></ejs-pptxeditor>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="action-description">
+    <p>This demonstration showcases the process of presenting a list of PowerPoint presentations in a grid layout and accessing the presentation for viewing or editing through the PPTX Editor within a dialog box.</p>
+</div>
+<div id="description">
+    <p>
+        Select the eye icon to open a presentation without editing capabilities, or the edit icon to open it with editing enabled. Selecting another document starts a fresh editor instance with the requested mode and presentation.
+    </p>
+    <p><strong>Key Features</strong></p>
+    <ul>
+        <li>Display available presentations in a document list.</li>
+        <li>Open any presentation in view-only mode using the View icon.</li>
+        <li>Open any presentation with editing capabilities enabled using the Edit icon.</li>
+        <li>Switch between presentations and modes using the list actions.</li>
+    </ul>
+</div>
+

@@ -1,0 +1,20 @@
+import { Component, ViewEncapsulation } from '@angular/core';
+import { SBDescriptionComponent } from '../common/dp.component';
+import { SBActionDescriptionComponent } from '../common/adp.component';
+import {
+    PptxEditorComponent, MagnificationService, NavigationService,
+    PrintService, SlideShowService, ThumbnailViewService, ToolbarService, EditorService
+} from '@syncfusion/ej2-angular-pptxeditor';
+
+/**
+ * Paragraph Formatting PPTX editor sample
+ */
+@Component({
+    selector: 'control-content',
+    templateUrl: 'paragraph-formatting.html',
+    encapsulation: ViewEncapsulation.None,
+    standalone: true,
+    imports: [PptxEditorComponent, SBActionDescriptionComponent, SBDescriptionComponent],
+    providers: [ToolbarService, ThumbnailViewService, MagnificationService, NavigationService, PrintService, SlideShowService, EditorService]
+})
+export class PptxEditorParagraphFormattingComponent { }

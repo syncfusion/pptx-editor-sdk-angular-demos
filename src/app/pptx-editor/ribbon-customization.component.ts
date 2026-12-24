@@ -4,14 +4,9 @@ import { SBActionDescriptionComponent } from '../common/adp.component';
 import { CheckBoxModule } from '@syncfusion/ej2-angular-buttons';
 import {
     PptxEditorComponent, MagnificationService, NavigationService,
-    PrintService, SlideShowService, ThumbnailViewService, ToolbarService
+    PrintService, SlideShowService, ThumbnailViewService, ToolbarService, EditorService,
+    RibbonTabId, RibbonGroupId, RibbonItemId
 } from '@syncfusion/ej2-angular-pptxeditor';
-
-// Built-in ribbon identifiers
-const HOME_TAB_ID = 'pptx-ribbon-tab-home';
-const SLIDESHOW_TAB_ID = 'pptx-ribbon-tab-slideshow';
-const CLIPBOARD_GROUP_ID = 'pptx-ribbon-group-clipboard';
-const FONT_BOLD_ITEM_ID = 'pptx-ribbon-font-bold';
 
 /**
  * Ribbon customization PPTX editor sample
@@ -22,7 +17,7 @@ const FONT_BOLD_ITEM_ID = 'pptx-ribbon-font-bold';
     encapsulation: ViewEncapsulation.None,
     standalone: true,
     imports: [PptxEditorComponent, CheckBoxModule, SBActionDescriptionComponent, SBDescriptionComponent],
-    providers: [ToolbarService, ThumbnailViewService, MagnificationService, NavigationService, PrintService, SlideShowService]
+    providers: [ToolbarService, ThumbnailViewService, MagnificationService, NavigationService, PrintService, SlideShowService, EditorService]
 })
 export class PptxEditorRibbonCustomizationComponent {
     @ViewChild('pptxeditor')
@@ -30,33 +25,33 @@ export class PptxEditorRibbonCustomizationComponent {
 
     public homeTabChange(args: { checked: boolean }): void {
         if (args.checked) {
-            this.editor.showRibbonTab(HOME_TAB_ID);
+            this.editor.showRibbonTab(RibbonTabId.Home);
         } else {
-            this.editor.hideRibbonTab(HOME_TAB_ID);
+            this.editor.hideRibbonTab(RibbonTabId.Home);
         }
     }
 
     public clipboardGroupChange(args: { checked: boolean }): void {
         if (args.checked) {
-            this.editor.showRibbonGroup(CLIPBOARD_GROUP_ID);
+            this.editor.showRibbonGroup(RibbonGroupId.Clipboard);
         } else {
-            this.editor.hideRibbonGroup(CLIPBOARD_GROUP_ID);
+            this.editor.hideRibbonGroup(RibbonGroupId.Clipboard);
         }
     }
 
     public boldItemChange(args: { checked: boolean }): void {
         if (args.checked) {
-            this.editor.enableRibbonItem(FONT_BOLD_ITEM_ID);
+            this.editor.showRibbonItem(RibbonItemId.FontBold);
         } else {
-            this.editor.disableRibbonItem(FONT_BOLD_ITEM_ID);
+            this.editor.hideRibbonItem(RibbonItemId.FontBold);
         }
     }
 
-    public slideShowTabChange(args: { checked: boolean }): void {
+    public copyItemChange(args: { checked: boolean }): void {
         if (args.checked) {
-            this.editor.showRibbonTab(SLIDESHOW_TAB_ID);
+            this.editor.enableRibbonItem(RibbonItemId.Copy);
         } else {
-            this.editor.hideRibbonTab(SLIDESHOW_TAB_ID);
+            this.editor.disableRibbonItem(RibbonItemId.Copy);
         }
     }
 }
